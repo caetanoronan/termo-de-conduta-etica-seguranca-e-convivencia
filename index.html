@@ -8,7 +8,7 @@
   <title>Termo de Conduta Ética, Segurança e Convivência</title>
   <style>
     :root {
-      --bg: #eef3f1;
+      --bg: #edf3f1;
       --paper: #ffffff;
       --ink: #102225;
       --muted: #4b5d60;
@@ -24,28 +24,42 @@
       margin: 0;
       font-family: "Segoe UI", Roboto, Arial, sans-serif;
       color: var(--ink);
-      background:
-        linear-gradient(180deg, #f7faf9 0%, var(--bg) 100%);
+      background: linear-gradient(180deg, #f8fbfa 0%, var(--bg) 100%);
     }
 
-    .shell {
-      min-height: 100vh;
+    .page {
+      width: min(1120px, 100%);
+      margin: 0 auto;
+      padding: 28px 20px 40px;
+    }
+
+    .masthead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 6px 0 22px;
+      border-bottom: 1px solid rgba(19, 40, 43, 0.1);
+    }
+
+    .brand {
       display: grid;
-      place-items: center;
-      padding: 32px 20px;
+      gap: 4px;
     }
 
-    .panel {
-      width: min(760px, 100%);
-      background: var(--paper);
-      border: 1px solid var(--line);
-      box-shadow: 0 18px 38px var(--shadow);
-      border-radius: 8px;
-      padding: 28px;
+    .brand strong {
+      font-size: 0.92rem;
+      letter-spacing: 0.03em;
+      color: var(--accent);
+    }
+
+    .brand span {
+      color: var(--muted);
+      font-size: 0.95rem;
     }
 
     .eyebrow {
-      margin: 0 0 12px;
+      margin: 0;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       font-size: 0.8rem;
@@ -53,17 +67,27 @@
       font-weight: 700;
     }
 
-    h1 {
-      margin: 0;
-      font-size: clamp(1.8rem, 2.8vw, 2.6rem);
-      line-height: 1.15;
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(320px, 0.8fr);
+      gap: 28px;
+      align-items: start;
+      padding: 34px 0 0;
     }
 
-    p {
-      margin: 14px 0 0;
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 3vw, 3.15rem);
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      margin: 16px 0 0;
+      font-size: 1.06rem;
       color: var(--muted);
-      line-height: 1.55;
-      max-width: 62ch;
+      line-height: 1.65;
+      max-width: 64ch;
     }
 
     .actions {
@@ -71,20 +95,28 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
       margin-top: 24px;
+      max-width: 720px;
     }
 
     .actions a {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-height: 48px;
+      min-height: 50px;
       padding: 0 16px;
       border-radius: 8px;
       border: 1px solid var(--line);
-      background: #f8fbfa;
+      background: rgba(255, 255, 255, 0.8);
       color: var(--ink);
       text-decoration: none;
       font-weight: 600;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .actions a:hover {
+      transform: translateY(-1px);
+      border-color: rgba(15, 106, 108, 0.42);
+      background: #fff;
     }
 
     .actions a.primary {
@@ -93,34 +125,171 @@
       color: #fff;
     }
 
-    .footer {
+    .actions a.primary:hover {
+      background: #0d5f61;
+      border-color: #0d5f61;
+    }
+
+    .info {
+      padding: 8px 0 0 18px;
+      border-left: 1px solid var(--line);
+    }
+
+    .info h2 {
+      margin: 0;
+      font-size: 1.02rem;
+      color: var(--accent-2);
+    }
+
+    .info p {
+      margin: 12px 0 0;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .list {
+      display: grid;
+      gap: 10px;
       margin-top: 18px;
+    }
+
+    .item {
+      display: grid;
+      grid-template-columns: 1.1rem minmax(0, 1fr);
+      gap: 10px;
+      align-items: start;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .item::before {
+      content: "";
+      width: 0.6rem;
+      height: 0.6rem;
+      border-radius: 999px;
+      margin-top: 0.45rem;
+      background: linear-gradient(180deg, var(--accent), var(--accent-2));
+    }
+
+    .frame {
+      margin-top: 24px;
+      border-top: 1px solid rgba(19, 40, 43, 0.08);
+      padding-top: 22px;
+    }
+
+    .caption {
+      margin: 0 0 12px;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-2);
+      font-weight: 700;
+    }
+
+    .note {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.55;
+      max-width: 56ch;
+    }
+
+    .meta {
+      margin-top: 22px;
+      font-size: 0.93rem;
+      color: var(--muted);
+      padding-top: 14px;
+      border-top: 1px solid rgba(19, 40, 43, 0.1);
+    }
+
+    .footer {
+      margin-top: 16px;
       font-size: 0.92rem;
       color: var(--muted);
     }
 
+    @media (max-width: 880px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .info {
+        padding: 18px 0 0;
+        border-left: 0;
+        border-top: 1px solid var(--line);
+      }
+    }
+
     @media (max-width: 640px) {
-      .panel { padding: 22px; }
-      .actions { grid-template-columns: 1fr; }
+      .page {
+        padding: 18px 16px 30px;
+      }
+
+      .masthead {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .actions {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: clamp(1.8rem, 8vw, 2.4rem);
+      }
     }
   </style>
 </head>
 <body>
-  <main class="shell">
-    <section class="panel" aria-labelledby="site-title">
-      <p class="eyebrow">LAFIC / UFSC</p>
-      <h1 id="site-title">Termo de Conduta Ética, Segurança e Convivência</h1>
-      <p>Entrada da publicação online. Escolha a língua para abrir a versão web do termo ou acesse a versão A4 para impressão.</p>
+  <main class="page">
+    <header class="masthead">
+      <div class="brand">
+        <strong>LAFIC / UFSC</strong>
+        <span>Publicação institucional multilíngue</span>
+      </div>
+      <p class="eyebrow">Termo online + versão A4</p>
+    </header>
 
-      <nav class="actions" aria-label="Acessos principais">
-        <a class="primary" href="Prototipo_Armação/juridico/TERMO_CONDUTA_LAFIC_UFSC_JURIDICO.html">Abrir termo</a>
-        <a href="Prototipo_Armação/juridico/TERMO_CONDUTA_LAFIC_UFSC_JURIDICO.html?lang=en">English</a>
-        <a href="Prototipo_Armação/juridico/TERMO_CONDUTA_LAFIC_UFSC_JURIDICO.html?lang=es">Español</a>
-        <a href="Prototipo_Armação/juridico/TERMO_CONDUTA_LAFIC_UFSC_JURIDICO_PRINT_A4.html">Versão A4</a>
-      </nav>
+    <section class="hero" aria-labelledby="site-title">
+      <div>
+        <h1 id="site-title">Termo de Conduta Ética, Segurança e Convivência</h1>
+        <p class="lead">
+          Aqui você encontra a publicação online do termo institucional com navegação em
+          português, inglês e espanhol, além da versão A4 para impressão. O conteúdo foi
+          organizado para abrir direto no GitHub Pages, mantendo o texto, os vínculos e a
+          leitura estável em qualquer idioma.
+        </p>
 
-      <div class="footer">Publicação preparada para GitHub Pages com navegação multilíngue centralizada.</div>
+        <nav class="actions" aria-label="Acessos principais">
+          <a class="primary" href="Prototipo_Armação/juridico/TERMO_CONDUTA_LAFIC_UFSC_JURIDICO.html">Abrir termo</a>
+          <a href="Prototipo_Armação/juridico/TERMO_CONDUTA_LAFIC_UFSC_JURIDICO.html?lang=en">English</a>
+          <a href="Prototipo_Armação/juridico/TERMO_CONDUTA_LAFIC_UFSC_JURIDICO.html?lang=es">Español</a>
+          <a href="Prototipo_Armação/juridico/TERMO_CONDUTA_LAFIC_UFSC_JURIDICO_PRINT_A4.html">Versão A4</a>
+        </nav>
+
+        <div class="meta">
+          A navegação principal leva ao termo web. Os botões de idioma abrem a mesma
+          publicação no idioma escolhido, e a versão A4 fica pronta para consulta e impressão.
+        </div>
+      </div>
+
+      <aside class="info" aria-labelledby="what-you-find">
+        <h2 id="what-you-find">O que você vai encontrar aqui</h2>
+        <p>Uma entrada simples e direta para a publicação do termo, com foco em acesso rápido e manutenção centralizada.</p>
+        <div class="list">
+          <div class="item">Termo web com troca de idioma em PT, EN e ES.</div>
+          <div class="item">Versão A4 preparada para impressão e arquivamento.</div>
+          <div class="item">Assets e caminhos organizados para funcionar no GitHub Pages.</div>
+          <div class="item">Links de navegação pensados para leitura institucional.</div>
+        </div>
+
+        <div class="frame">
+          <p class="caption">Acesso rápido</p>
+          <p class="note">Se você só quer ler, clique em <strong>Abrir termo</strong>. Se precisar imprimir, use a versão A4. Se quiser trocar o idioma, escolha English ou Español.</p>
+        </div>
+      </aside>
     </section>
+
+    <p class="footer">Publicação preparada para GitHub Pages com navegação multilíngue centralizada.</p>
   </main>
 </body>
 </html>
